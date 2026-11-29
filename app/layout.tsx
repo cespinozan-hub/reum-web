@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "REUM",
-  description: "Rebeldía Estudiantil UTEM",
+  title: "REUM | Rebeldía Estudiantil UTEM",
+  description: "Publicación digital de Rebeldía Estudiantil UTEM.",
 };
 
 export default function RootLayout({
@@ -48,7 +48,9 @@ export default function RootLayout({
               <div className="flex items-center gap-6 text-sm font-medium">
                 <Link href="/">Inicio</Link>
 
-                <Link href="/ediciones">Ediciones</Link>
+                <Link href="/ediciones">Biblioteca</Link>
+
+                <Link href="/articulos">Artículos</Link>
 
                 <Link href="/nosotros">Nosotros</Link>
 

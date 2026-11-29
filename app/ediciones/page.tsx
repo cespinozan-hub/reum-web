@@ -5,7 +5,10 @@ import { ediciones } from "../data/ediciones";
 export default function Ediciones() {
   return (
     <main className="max-w-6xl mx-auto px-6 py-12">
-      <h1 className="text-5xl font-bold mb-10">Ediciones</h1>
+      <h1 className="text-5xl font-bold mb-10">Biblioteca REUM</h1>
+      <p className="text-gray-600 mt-4 mb-10">
+        Archivo digital de publicaciones, documentos y periódicos de REUM.
+      </p>
 
       <div className="grid md:grid-cols-2 gap-8">
         {ediciones.map((edicion) => (
@@ -22,13 +25,19 @@ export default function Ediciones() {
             />
 
             <div className="p-6">
-              <h2 className="text-2xl font-bold">{edicion.titulo}</h2>
+              <p className="uppercase text-xs tracking-widest text-gray-500">
+                Publicación
+              </p>
 
-              <p className="mt-3">{edicion.descripcion}</p>
+              <h2 className="text-3xl font-black mt-2">{edicion.titulo}</h2>
+
+              <p className="text-sm text-gray-500 mt-3">{edicion.fecha}</p>
+
+              <p className="mt-5 text-gray-700">{edicion.descripcion}</p>
 
               <Link
                 href={`/ediciones/${edicion.slug}`}
-                className="inline-block mt-5 bg-black text-white px-4 py-2 rounded"
+                className="inline-block mt-6 bg-black text-white px-5 py-3 rounded-lg font-semibold"
               >
                 Ver edición
               </Link>
