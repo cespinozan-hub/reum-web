@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Navegacion from "./components/Navegacion";
 import { Geist, Geist_Mono, Anton, Newsreader } from "next/font/google";
 import "./globals.css";
 
@@ -38,48 +38,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${newsreader.variable}`}>
       <body className="bg-white text-black">
-        <nav className="border-b bg-white sticky top-0 z-50">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between px-6 py-4">
-              <Link href="/" className="flex items-center gap-3">
-                <img
-                  src="/logos/reum-logo.png"
-                  alt="REUM"
-                  className="h-12 w-auto dark:bg-[#f2f2f2] dark:rounded-lg"
-                />
-
-                <div>
-                  <h1 className="font-bold text-xl">REUM</h1>
-
-                  <p className="text-xs text-gray-500">
-                    Rebeldía Estudiantil UTEM
-                  </p>
-                </div>
-              </Link>
-
-              <div className="flex items-center gap-6 text-sm font-medium">
-                <Link href="/">Inicio</Link>
-
-                <Link href="/ediciones">Biblioteca</Link>
-
-                <Link href="/articulos">Artículos</Link>
-
-                <Link href="/nosotros">Nosotros</Link>
-
-                <Link href="/contacto">Contacto</Link>
-
-                <a
-                  href="https://www.instagram.com/difusion.reum/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-black text-white px-4 py-2 rounded-lg"
-                >
-                  Instagram
-                </a>
-              </div>
-            </div>
-          </div>
-        </nav>
+        <Navegacion />
 
         {children}
 
