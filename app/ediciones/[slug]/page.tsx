@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ediciones } from "../../data/ediciones";
+import { getArticulos } from "@/app/lib/articulos";
 
 export function generateStaticParams() {
   return ediciones.map((edicion) => ({
@@ -23,6 +24,10 @@ export default async function EdicionPage({ params }: Props) {
   if (!edicion) {
     notFound();
   }
+
+  const articulosEdicion = getArticulos().filter(
+    (a) => a.edicion === edicion.titulo,
+  );
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-12">
@@ -59,41 +64,19 @@ export default async function EdicionPage({ params }: Props) {
             <h2 className="font-bold text-xl mb-4">Artículos destacados</h2>
 
             <div className="space-y-4">
-              <Link
-                href="/articulos/movilizacion-utem-2026"
-                className="block border p-4 rounded-lg hover:bg-gray-50 transition"
-              >
-                <h3 className="font-semibold">Movilización en la UTEM 2026</h3>
+              {articulosEdicion.map((articulo) => (
+                <Link
+                  key={articulo.slug}
+                  href={`/articulos/${articulo.slug}`}
+                  className="block border p-4 rounded-lg hover:bg-gray-50 transition"
+                >
+                  <h3 className="font-semibold">{articulo.titulo}</h3>
 
-                <p className="text-sm text-gray-600 mt-2">
-                  Organización estudiantil y reconstrucción del movimiento
-                  estudiantil.
-                </p>
-              </Link>
-
-              <Link
-                href="/articulos/que-nos-dejo-la-movilizacion"
-                className="block border p-4 rounded-lg hover:bg-gray-50 transition"
-              >
-                <h3 className="font-semibold">
-                  ¿Qué nos dejó la movilización?
-                </h3>
-
-                <p className="text-sm text-gray-600 mt-2">
-                  Reflexiones y aprendizajes del proceso.
-                </p>
-              </Link>
-
-              <Link
-                href="/articulos/mas-alla-de-los-recortes"
-                className="block border p-4 rounded-lg hover:bg-gray-50 transition"
-              >
-                <h3 className="font-semibold">Más allá de los recortes</h3>
-
-                <p className="text-sm text-gray-600 mt-2">
-                  Educación, precarización y conocimiento.
-                </p>
-              </Link>
+                  <p className="text-sm text-gray-600 mt-2">
+                    {articulo.bajada}
+                  </p>
+                </Link>
+              ))}
             </div>
           </div>
 

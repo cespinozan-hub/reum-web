@@ -1,0 +1,22 @@
+---
+titulo: "Movilización en la UTEM 2026"
+bajada: "Organización estudiantil y la necesidad de reconstruir el movimiento estudiantil."
+edicion: "Vol. 1"
+autor: "REUM"
+fecha: "2026"
+orden: 1
+---
+
+La movilización estudiantil desarrollada en la Universidad Tecnológica Metropolitana (UTEM) durante el segundo semestre de 2026 fue consecuencia de un proceso de precarización que se venía acumulando históricamente. Las dificultades para inscribir asignaturas, la falta de acceso a los profesores, los problemas en la asignación de ramos y la desorganización académica evidenciaban una problemática institucional que afectaba directamente las condiciones de formación de los estudiantes. Este escenario hizo cada vez más evidente la necesidad de organizarse y exigir respuestas a las autoridades universitarias frente al abandono de nuestras condiciones educativas.
+
+Los primeros indicios de organización surgieron desde la carrera de Ingeniería en Computación, a través de una asamblea en línea en la que se discutieron problemáticas relacionadas con los estatutos y las condiciones académicas. A partir de esta instancia se elaboró un petitorio que posteriormente fue compartido con otras carreras, con el propósito de articular las distintas demandas estudiantiles. En este proceso se desarrollaron zonales, encuentros con representantes de la universidad, votaciones presenciales y en línea, además de diversas actividades que permitieron ampliar la poca participación y avanzar hacia la movilización.
+
+Sin embargo, a medida que la movilización fue creciendo, también comenzaron a hacerse evidentes las dificultades de organización. Los espacios de los zonales presentaban problemas de coordinación, falta de registros y poca claridad respecto de sus objetivos. Paralelamente, los centros de estudiantes adquirieron un mayor protagonismo en la conducción del proceso, dando paso a una institucionalización de la movilización. Las decisiones comenzaron a concentrarse principalmente en los espacios de representación estudiantil institucionalizada, lo que debilitó la participación directa de los estudiantes bases. A esto se sumó la existencia de distintos petitorios que no lograban unificarse y una creciente fragmentación entre facultades, particularmente entre los bloques de Ciencias e Ingenierías.
+
+Pese a estas dificultades, la movilización también estuvo marcada por diversas instancias de participación, como tocatas, tallarinatas, sopapipones, pintatones y grupos de estudio. Estas actividades permitieron generar espacios de participación. Tales experiencias demostraron que la movilización no se construye únicamente a partir de las decisiones de los espacios de representación, sino mediante la participación de los estudiantes cuya organización y unidad constituyen una verdadera fuerza de presión frente a la universidad.
+
+> La movilización no se construye únicamente a partir de las decisiones de los espacios de representación.
+
+Ante la falta de respuestas al petitorio unificado, se realizó una marcha en la Casa central de la UTEM, que permitió conseguir una reunión con Vicerrectoría Académica el 31 de agosto, luego de aproximadamente un mes de paralización. En dicha instancia se planteó la conformación de mesas de trabajo con participación estudiantil más allá de los centros de estudiantes. Sin embargo, su constitución se retrasó cerca de tres semanas y las reuniones comenzaron a postergarse por parte de la Universidad, mientras algunas carreras impulsaban el término de las paralizaciones. Esta situación profundizó el descontento, especialmente ante la falta de cumplimiento de los compromisos adquiridos por parte de la universidad.
+
+En este escenario, desde las carreras de Informática y Computación surgió un nuevo llamado a movilizarse, al que posteriormente se sumaron otros sectores, dando paso al llamado de un zonal que termino en la toma de la universidad. Esta medida se extendió durante aproximadamente tres semanas y tuvo como objetivo presionar a las autoridades para obtener respuestas concretas, garantizar el cumplimiento de los acuerdos y asegurar la apertura de espacios de diálogo. No obstante, pese a la presión ejercida, las problemáticas estructurales que habían originado la movilización continuaron sin resolverse. Los intentos posteriores por retomar las tomas tampoco lograron sostenerse, dejando en evidencia las dificultades existentes para mantener una acción organizada.

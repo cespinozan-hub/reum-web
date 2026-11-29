@@ -23,3 +23,19 @@ collections:
       - { label: "PDF", name: "pdf", widget: "file" }
 
       - { label: "Portada", name: "portada", widget: "image" }
+
+  - name: "articulos"
+    label: "Artículos"
+    folder: "content/articulos"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "titulo", widget: "string" }
+      - { label: "Bajada (frase bajo el título)", name: "bajada", widget: "string" }
+      - { label: "Edición", name: "edicion", widget: "string", hint: "Igual que el título de la edición, por ejemplo: Vol. 1" }
+      - { label: "Autor", name: "autor", widget: "string", default: "REUM" }
+      - { label: "Fecha", name: "fecha", widget: "string" }
+      - { label: "Orden", name: "orden", widget: "number", value_type: "int", default: 1 }
+      - { label: "Texto", name: "body", widget: "markdown" }

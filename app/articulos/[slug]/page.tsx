@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articulos } from "@/app/data/articulos";
+import ProgresoLectura from "@/app/components/ProgresoLectura";
+import {
+  getArticulo,
+  getArticulos,
+  slugDeEdicion,
+  type Bloque,
+} from "@/app/lib/articulos";
 
 export function generateStaticParams() {
-  return articulos.map((articulo) => ({
+  return getArticulos().map((articulo) => ({
     slug: articulo.slug,
   }));
 }
@@ -14,65 +20,175 @@ type Props = {
   }>;
 };
 
+function Texto({ texto }: { texto: string }) {
+  const partes = texto.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return (
+    <>
+      {partes.map((parte, i) => {
+        if (parte.startsWith("**") && parte.endsWith("**")) {
+          return <strong key={i}>{parte.slice(2, -2)}</strong>;
+        }
+        if (parte.startsWith("*") && parte.endsWith("*") && parte.length > 2) {
+          return <em key={i}>{parte.slice(1, -1)}</em>;
+        }
+        return parte;
+      })}
+    </>
+  );
+}
+
+function BloqueArticulo({
+  bloque,
+  primerParrafo,
+}: {
+  bloque: Bloque;
+  primerParrafo: boolean;
+}) {
+  switch (bloque.tipo) {
+    case "subtitulo":
+      return (
+        <h2 className="font-display uppercase text-3xl md:text-4xl leading-[1.05] mt-16 mb-6">
+          <Texto texto={bloque.texto} />
+        </h2>
+      );
+    case "cita":
+      return (
+        <blockquote className="my-14 md:-mx-24 border-y-4 border-black py-7 font-display uppercase text-3xl md:text-5xl leading-[1.05]">
+          <Texto texto={bloque.texto} />
+        </blockquote>
+      );
+    case "imagen":
+      return (
+        <figure className="my-12 md:-mx-24">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={bloque.src} alt={bloque.alt} className="w-full" />
+          {bloque.alt && (
+            <figcaption className="mt-2 text-sm text-gray-600">
+              {bloque.alt}
+            </figcaption>
+          )}
+        </figure>
+      );
+    default:
+      return (
+        <p className={primerParrafo ? "capitular mb-6" : "mb-6"}>
+          <Texto texto={bloque.texto} />
+        </p>
+      );
+  }
+}
+
 export default async function ArticuloPage({ params }: Props) {
   const { slug } = await params;
 
-  const articulo = articulos.find((a) => a.slug === slug);
+  const articulo = getArticulo(slug);
 
   if (!articulo) {
     notFound();
   }
 
+  const todos = getArticulos();
+  const posicion = todos.findIndex((a) => a.slug === slug);
+  const siguiente =
+    todos.length > 1 ? todos[(posicion + 1) % todos.length] : undefined;
+  const mismaEdicion = todos.filter(
+    (a) => a.edicion === articulo.edicion && a.slug !== slug,
+  );
+  const indicePrimerParrafo = articulo.bloques.findIndex(
+    (b) => b.tipo === "parrafo",
+  );
+
   return (
-    <main className="max-w-4xl mx-auto px-6 py-12">
-      <div className="mb-10">
-        <Link href="/articulos" className="text-gray-600 hover:text-black">
-          ← Volver a artículos
-        </Link>
-      </div>
+    <main>
+      <ProgresoLectura />
 
-      <header className="border-b pb-8">
-        <p className="uppercase tracking-widest text-gray-500">
-          {articulo.edicion}
-        </p>
+      <header className="bg-black text-white">
+        <div className="max-w-5xl mx-auto px-6 pt-10 pb-14 md:pb-24">
+          <Link
+            href="/articulos"
+            className="text-sm text-white/70 hover:text-white"
+          >
+            Volver a artículos
+          </Link>
 
-        <h1 className="text-5xl font-black mt-3">{articulo.titulo}</h1>
+          <p className="mt-14 md:mt-24 text-white/70">{articulo.edicion}</p>
 
-        <p className="text-xl text-gray-600 mt-5">{articulo.resumen}</p>
+          <h1 className="font-display uppercase text-5xl sm:text-6xl md:text-8xl leading-[0.95] mt-3 break-words">
+            {articulo.titulo}
+          </h1>
 
-        <div className="mt-6 flex gap-4 text-sm text-gray-500">
-          <span>{articulo.autor}</span>
+          {articulo.bajada && (
+            <p className="font-serif italic text-xl md:text-3xl leading-snug text-white/90 mt-8 max-w-3xl">
+              {articulo.bajada}
+            </p>
+          )}
 
-          <span>•</span>
-
-          <span>{articulo.fecha}</span>
+          <p className="mt-10 text-sm text-white/70">
+            Por {articulo.autor}, {articulo.fecha}. {articulo.minutos} min de
+            lectura.
+          </p>
         </div>
       </header>
 
-      <div className="mt-8 p-6 border-l-4 border-black bg-gray-50">
-        <p className="text-lg italic">
-          La organización estudiantil no puede existir únicamente cuando estalla
-          una coyuntura, debe construirse de forma permanente.
-        </p>
-      </div>
-
-      <article className="mt-10 space-y-8">
-        {articulo.contenido.map((parrafo, index) => (
-          <p key={index} className="text-lg leading-8 text-gray-800">
-            {parrafo}
-          </p>
+      <article className="max-w-2xl mx-auto px-6 py-16 font-serif text-[1.2rem] leading-[1.8]">
+        {articulo.bloques.map((bloque, i) => (
+          <BloqueArticulo
+            key={i}
+            bloque={bloque}
+            primerParrafo={i === indicePrimerParrafo}
+          />
         ))}
       </article>
 
-      <section className="border-t mt-16 pt-8">
-        <h2 className="font-bold text-xl mb-4">Continuar explorando</h2>
+      {siguiente && (
+        <Link
+          href={`/articulos/${siguiente.slug}`}
+          className="block bg-black text-white hover:bg-neutral-900 transition-colors"
+        >
+          <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
+            <p className="text-white/70">Siguiente artículo</p>
+            <p className="font-display uppercase text-4xl md:text-7xl leading-[0.98] mt-3">
+              {siguiente.titulo}
+            </p>
+            {siguiente.bajada && (
+              <p className="font-serif italic text-xl text-white/80 mt-5 max-w-2xl">
+                {siguiente.bajada}
+              </p>
+            )}
+          </div>
+        </Link>
+      )}
+
+      <section className="max-w-5xl mx-auto px-6 py-14">
+        {mismaEdicion.length > 1 && (
+          <div className="mb-12">
+            <h2 className="font-display uppercase text-2xl mb-4">
+              También en {articulo.edicion}
+            </h2>
+            <ul className="divide-y border-y">
+              {mismaEdicion.map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    href={`/articulos/${a.slug}`}
+                    className="block py-4 font-serif text-xl hover:underline"
+                  >
+                    {a.titulo}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-4">
           <Link href="/articulos" className="border px-5 py-3 rounded-lg">
             Todos los artículos
           </Link>
 
-          <Link href="/ediciones/vol-1" className="border px-5 py-3 rounded-lg">
+          <Link
+            href={`/ediciones/${slugDeEdicion(articulo.edicion)}`}
+            className="border px-5 py-3 rounded-lg"
+          >
             Ver edición completa
           </Link>
 
