@@ -2,14 +2,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articulos } from "@/app/data/articulos";
 
+export function generateStaticParams() {
+  return articulos.map((articulo) => ({
+    slug: articulo.slug,
+  }));
+}
+
 type Props = {
-  params: Promise<{
+  params: {
     slug: string;
-  }>;
+  };
 };
 
-export default async function ArticuloPage({ params }: Props) {
-  const { slug } = await params;
+export default function ArticuloPage({ params }: Props) {
+  const { slug } = params;
 
   const articulo = articulos.find((a) => a.slug === slug);
 
