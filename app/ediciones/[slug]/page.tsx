@@ -3,16 +3,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ediciones } from "../../data/ediciones";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return ediciones.map((edicion) => ({
+    slug: edicion.slug,
+  }));
+}
 
 type Props = {
-  params: Promise<{
+  params: {
     slug: string;
-  }>;
+  };
 };
 
-export default async function EdicionPage({ params }: Props) {
-  const { slug } = await params;
+export default function EdicionPage({ params }: Props) {
+  const { slug } = params;
 
   const edicion = ediciones.find((e) => e.slug === slug);
 
