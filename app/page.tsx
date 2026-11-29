@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ediciones } from "./data/ediciones";
+import { getEdiciones } from "./lib/ediciones";
 
 export default function Home() {
-  const ultimaEdicion = ediciones[0];
+  const ultimaEdicion = getEdiciones()[0];
 
   return (
     <main className="min-h-screen bg-white">

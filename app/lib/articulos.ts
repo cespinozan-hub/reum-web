@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import matter from "gray-matter";
 import path from "node:path";
 
 export type Bloque =
@@ -20,35 +21,6 @@ export type Articulo = {
 };
 
 const DIRECTORIO = path.join(process.cwd(), "content", "articulos");
-
-function limpiarValor(valor: string): string {
-  const v = valor.trim();
-  if (v.startsWith('"') && v.endsWith('"') && v.length >= 2) {
-    try {
-      return JSON.parse(v);
-    } catch {
-      return v.slice(1, -1);
-    }
-  }
-  if (v.startsWith("'") && v.endsWith("'") && v.length >= 2) {
-    return v.slice(1, -1).replace(/''/g, "'");
-  }
-  return v;
-}
-
-function separarFrontmatter(raw: string) {
-  const texto = raw.replace(/\r\n/g, "\n");
-  const match = texto.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!match) return { datos: {} as Record<string, string>, cuerpo: texto };
-
-  const datos: Record<string, string> = {};
-  for (const linea of match[1].split("\n")) {
-    const i = linea.indexOf(":");
-    if (i === -1) continue;
-    datos[linea.slice(0, i).trim()] = limpiarValor(linea.slice(i + 1));
-  }
-  return { datos, cuerpo: match[2] };
-}
 
 function aBloques(cuerpo: string): Bloque[] {
   return cuerpo
@@ -73,17 +45,18 @@ function aBloques(cuerpo: string): Bloque[] {
 
 function leerArticulo(archivo: string): Articulo {
   const raw = fs.readFileSync(path.join(DIRECTORIO, archivo), "utf8");
-  const { datos, cuerpo } = separarFrontmatter(raw);
+  const { data: datos, content } = matter(raw);
+  const cuerpo = content.replace(/\r\n/g, "\n");
   const bloques = aBloques(cuerpo);
   const palabras = cuerpo.split(/\s+/).filter(Boolean).length;
 
   return {
     slug: archivo.replace(/\.md$/, ""),
-    titulo: datos.titulo ?? archivo,
-    bajada: datos.bajada ?? "",
-    edicion: datos.edicion ?? "",
-    autor: datos.autor ?? "REUM",
-    fecha: datos.fecha ?? "",
+    titulo: String(datos.titulo ?? archivo),
+    bajada: String(datos.bajada ?? ""),
+    edicion: String(datos.edicion ?? ""),
+    autor: String(datos.autor ?? "REUM"),
+    fecha: String(datos.fecha ?? ""),
     orden: Number(datos.orden) || 0,
     minutos: Math.max(1, Math.round(palabras / 200)),
     bloques,

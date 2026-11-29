@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ediciones } from "../../data/ediciones";
+import { getEdiciones } from "@/app/lib/ediciones";
 import { getArticulos } from "@/app/lib/articulos";
 
 export function generateStaticParams() {
-  return ediciones.map((edicion) => ({
+  return getEdiciones().map((edicion) => ({
     slug: edicion.slug,
   }));
 }
@@ -19,7 +19,7 @@ type Props = {
 export default async function EdicionPage({ params }: Props) {
   const { slug } = await params;
 
-  const edicion = ediciones.find((e) => e.slug === slug);
+  const edicion = getEdiciones().find((e) => e.slug === slug);
 
   if (!edicion) {
     notFound();

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ediciones } from "../data/ediciones";
+import { getEdiciones } from "../lib/ediciones";
 
 export default function Ediciones() {
+  const ediciones = getEdiciones();
+
   return (
     <main className="max-w-6xl mx-auto px-6 py-12">
       <h1 className="text-5xl font-bold mb-10">Biblioteca REUM</h1>
@@ -13,7 +15,7 @@ export default function Ediciones() {
       <div className="grid md:grid-cols-2 gap-8">
         {ediciones.map((edicion) => (
           <div
-            key={edicion.id}
+            key={edicion.slug}
             className="border rounded-xl overflow-hidden shadow-sm"
           >
             <Image

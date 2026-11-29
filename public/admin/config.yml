@@ -1,6 +1,14 @@
 backend:
   name: github
   repo: cespinozan-hub/reum-web
+  branch: main
+  auth_scope: public_repo
+
+# Con `npx decap-server` corriendo, en localhost se edita sin iniciar sesión.
+local_backend: true
+
+locale: "es"
+logo_url: /logos/reum-logo.png
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
@@ -8,34 +16,35 @@ public_folder: "/uploads"
 collections:
   - name: "ediciones"
     label: "Ediciones"
-
+    label_singular: "Edición"
     folder: "content/ediciones"
-
     create: true
-
+    extension: "md"
+    format: "frontmatter"
     slug: "{{slug}}"
-
+    summary: "{{titulo}} ({{fecha}})"
     fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-
-      - { label: "Descripción", name: "descripcion", widget: "text" }
-
-      - { label: "PDF", name: "pdf", widget: "file" }
-
+      - { label: "Título", name: "titulo", widget: "string", hint: "Ejemplo: Vol. 2" }
+      - { label: "Orden", name: "orden", widget: "number", value_type: "int", default: 1, hint: "1 para la primera edición, 2 para la segunda, etc. La de número más alto sale como la última." }
+      - { label: "Fecha", name: "fecha", widget: "string", hint: "Ejemplo: 2026" }
+      - { label: "Descripción", name: "descripcion", widget: "string", hint: "Una sola línea" }
       - { label: "Portada", name: "portada", widget: "image" }
+      - { label: "PDF", name: "pdf", widget: "file" }
 
   - name: "articulos"
     label: "Artículos"
+    label_singular: "Artículo"
     folder: "content/articulos"
     create: true
     extension: "md"
     format: "frontmatter"
     slug: "{{slug}}"
+    summary: "{{titulo}} ({{edicion}})"
     fields:
       - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Bajada (frase bajo el título)", name: "bajada", widget: "string" }
-      - { label: "Edición", name: "edicion", widget: "string", hint: "Igual que el título de la edición, por ejemplo: Vol. 1" }
+      - { label: "Bajada", name: "bajada", widget: "string", hint: "Frase que va bajo el título" }
+      - { label: "Edición", name: "edicion", widget: "string", hint: "Igual al título de la edición, por ejemplo: Vol. 1" }
       - { label: "Autor", name: "autor", widget: "string", default: "REUM" }
       - { label: "Fecha", name: "fecha", widget: "string" }
-      - { label: "Orden", name: "orden", widget: "number", value_type: "int", default: 1 }
-      - { label: "Texto", name: "body", widget: "markdown" }
+      - { label: "Orden", name: "orden", widget: "number", value_type: "int", default: 1, hint: "Posición dentro de la edición" }
+      - { label: "Texto", name: "body", widget: "markdown", hint: "Subtítulo: usa Título 2. Cita destacada: usa Cita." }
