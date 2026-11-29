@@ -16,9 +16,11 @@ export default function Home() {
             priority
           />
 
-          <h1 className="text-6xl font-bold mt-6">REUM</h1>
+          <h1 className="text-7xl font-black mt-6 tracking-tight">REUM</h1>
 
-          <p className="text-xl mt-2">Rebeldía Estudiantil UTEM</p>
+          <p className="text-xl mt-4 text-gray-600">
+            Rebeldía Estudiantil UTEM
+          </p>
         </div>
 
         <div className="mt-16 border rounded-xl p-8">

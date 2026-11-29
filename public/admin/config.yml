@@ -1,0 +1,25 @@
+backend:
+  name: github
+  repo: cespinozan-hub/reum-web
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "ediciones"
+    label: "Ediciones"
+
+    folder: "content/ediciones"
+
+    create: true
+
+    slug: "{{slug}}"
+
+    fields:
+      - { label: "Título", name: "titulo", widget: "string" }
+
+      - { label: "Descripción", name: "descripcion", widget: "text" }
+
+      - { label: "PDF", name: "pdf", widget: "file" }
+
+      - { label: "Portada", name: "portada", widget: "image" }
