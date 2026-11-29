@@ -45,7 +45,7 @@ export default function RootLayout({
                 <img
                   src="/logos/reum-logo.png"
                   alt="REUM"
-                  className="h-12 w-auto"
+                  className="h-12 w-auto dark:bg-[#f2f2f2] dark:rounded-lg"
                 />
 
                 <div>
