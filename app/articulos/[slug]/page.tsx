@@ -9,13 +9,13 @@ export function generateStaticParams() {
 }
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
-export default function ArticuloPage({ params }: Props) {
-  const { slug } = params;
+export default async function ArticuloPage({ params }: Props) {
+  const { slug } = await params;
 
   const articulo = articulos.find((a) => a.slug === slug);
 

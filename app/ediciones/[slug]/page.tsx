@@ -10,13 +10,13 @@ export function generateStaticParams() {
 }
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
-export default function EdicionPage({ params }: Props) {
-  const { slug } = params;
+export default async function EdicionPage({ params }: Props) {
+  const { slug } = await params;
 
   const edicion = ediciones.find((e) => e.slug === slug);
 
